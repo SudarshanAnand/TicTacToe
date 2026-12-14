@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic Tac Toe: Three in a row. Nothing else.</title>
+  <meta name="description" content="The world's smallest big game, rebuilt with a little more character. Play a friend or take on a house AI that never gets bored.">
+  <meta name="theme-color" content="#3B3BFF">
+  <meta property="og:title" content="Tic Tac Toe: Three in a row. Nothing else.">
+  <meta property="og:description" content="Play a friend or take on a house AI that never gets bored.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#board">Skip to the board</a>
+
+  <div class="top-zone grain" id="top">
+    <div class="announce grain">
+      <div class="container announce__inner">
+        <span class="announce__tag">New · 2.0</span>
+        <p class="announce__text">Meet the house AI. It never blinks. <a href="#boardTop">Play it <span aria-hidden="true">→</span></a></p>
+        <span class="announce__hint">No downloads · No sign-ups</span>
+      </div>
+    </div>
+    <div class="announce-edge" aria-hidden="true"></div>
+
+    <header class="nav container">
+      <a class="logo" href="#top" aria-label="Tic Tac Toe, back to top">
+        <span class="logo__grid" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </span>
+        <span class="logo__word">TIC TAC TOE<span class="logo__dot">.</span></span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#boardTop">Play</a>
+        <a href="#rules">House rules</a>
+        <a href="#about">About</a>
+      </nav>
+      <button class="btn btn--white btn--small" type="button" data-new-round>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.5 8a5.5 5.5 0 1 1-1.7-3.97M13.5 2.5v4h-4"/></svg>
+        New round
+      </button>
+    </header>
+
+    <section class="hero container">
+      <span class="ghost ghost--x" aria-hidden="true">X</span>
+      <span class="ghost ghost--o" aria-hidden="true">O</span>
+      <span class="spark spark--one" aria-hidden="true">✦</span>
+      <span class="spark spark--two" aria-hidden="true">✦</span>
+
+      <div class="stamp" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <path id="stampPath" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/>
+          </defs>
+          <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="1.25"/>
+          <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" stroke-width="1.25" stroke-dasharray="2 6"/>
+          <text font-family="'JetBrains Mono', monospace" font-size="10" font-weight="500" letter-spacing="2.4" fill="currentColor">
+            <textPath href="#stampPath">CLASSIC GAME · SINCE 1952 · STILL UNDEFEATED · </textPath>
+          </text>
+          <text x="100" y="114" text-anchor="middle" font-family="'Gabarito', sans-serif" font-size="42" font-weight="800" fill="currentColor">X O</text>
+        </svg>
+      </div>
+
+      <p class="eyebrow eyebrow--light hero__eyebrow">The original three-in-a-row</p>
+      <h1>
+        <span class="hero__line">Three in a <span class="underline">row<span class="underline__stroke" aria-hidden="true"><svg viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M6 20C66 8 116 24 176 13S256 20 294 9"/></svg></span>.</span></span>
+        <span class="hero__line hero__line--accent">Nothing else.</span>
+      </h1>
+      <p class="hero__sub">Tic-tac-toe, rebuilt for the joy of it. Play a friend across the table, or take on a house AI that never gets bored.</p>
+      <div class="hero__actions">
+        <a class="btn btn--white" href="#boardTop" data-scroll-board>
+          Start a match
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5 12 12M5 12h7V5"/></svg>
+        </a>
+        <a class="btn btn--indigo" href="#rules">
+          How to play
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>
+        </a>
+      </div>
+      <div class="hero__meta" aria-label="Game facts">
+        <span>3 × 3 board</span><span class="hero__dot" aria-hidden="true"></span>
+        <span>2 ways to play</span><span class="hero__dot" aria-hidden="true"></span>
+        <span>∞ rematches</span>
+      </div>
+    </section>
+
+    <div class="wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 24C120 0 240 48 360 24S600 0 720 24S960 48 1080 24S1320 0 1440 24V48H0Z" fill="#FFFEF0"/></svg>
+    </div>
+  </div>
+
+  <main>
+    <section class="game" id="play">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow__index">01</span> The board</p>
+            <h2 class="section-title">Pick a square.</h2>
+          </div>
+          <p class="section-note">X goes first. Three in a row takes the round. The house does not do mercy.</p>
+        </div>
+
+        <div class="game-grid">
+          <div class="board-column" data-reveal style="--reveal-delay: 80ms">
+            <div class="board-head" id="boardTop">
+              <div class="turn" id="turn" aria-live="polite" aria-atomic="true">
+                <span class="turn__glyph" id="turnGlyph" aria-hidden="true">X</span>
+                <span class="turn__copy">
+                  <span class="turn__kicker" id="turnKicker">Your turn</span>
+                  <span class="turn__note" id="turnNote">You’re X. Make the first move.</span>
+                </span>
+              </div>
+              <div class="board-meta">
+                <span class="turn-clock" id="turnClock" title="Time on the clock" aria-hidden="true">0:00.0</span>
+                <span class="round-pill" id="roundPill">Round 01</span>
+              </div>
+            </div>
+
+            <div class="board-shell">
+              <p class="sr-only" id="boardHelp">Use the arrow keys to move between squares. Press Enter or Space to place your mark.</p>
+              <div class="board" id="board" role="group" aria-label="Tic-tac-toe board" aria-describedby="boardHelp">
+                <button class="cell" type="button" data-index="0" aria-label="Top left, empty"></button>
+                <button class="cell" type="button" data-index="1" aria-label="Top middle, empty"></button>
+                <button class="cell" type="button" data-index="2" aria-label="Top right, empty"></button>
+                <button class="cell" type="button" data-index="3" aria-label="Middle left, empty"></button>
+                <button class="cell" type="button" data-index="4" aria-label="Center, empty"></button>
+                <button class="cell" type="button" data-index="5" aria-label="Middle right, empty"></button>
+                <button class="cell" type="button" data-index="6" aria-label="Bottom left, empty"></button>
+                <button class="cell" type="button" data-index="7" aria-label="Bottom middle, empty"></button>
+                <button class="cell" type="button" data-index="8" aria-label="Bottom right, empty"></button>
+              </div>
+              <svg class="win-line" id="winLine" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+                <path id="winPath" d=""/>
+              </svg>
+              <div class="confetti" id="confetti" aria-hidden="true"></div>
+            </div>
+
+            <div class="board-foot">
+              <p>X marks first. Three in a row wins.</p>
+              <p class="board-foot__tip">Fresh board <kbd>N</kbd></p>
+            </div>
+          </div>
+
+          <aside class="side" aria-label="Match settings" data-reveal style="--reveal-delay: 160ms">
+            <div class="side__block">
+              <div class="side__label">Mode</div>
+              <div class="segmented" role="group" aria-label="Game mode">
+                <button class="segment" type="button" data-mode="cpu" aria-pressed="true">
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 7.5 8 3l5.5 4.5M4.2 6.8V13h7.6V6.8"/></svg>
+                  <span>vs House</span>
+                </button>
+                <button class="segment" type="button" data-mode="pvp" aria-pressed="false">
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="2.2"/><path d="M2.3 13c0-2.2 1.6-3.5 3.7-3.5s3.7 1.3 3.7 3.5M11 4.2a2 2 0 0 1 0 3.9M11.6 9.8c1.4.4 2.2 1.5 2.2 3"/></svg>
+                  <span>Two players</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="side__block" id="difficultyBlock">
+              <div class="side__label">House skill</div>
+              <div class="chips" role="group" aria-label="House difficulty">
+                <button class="chip" type="button" data-difficulty="easy" aria-pressed="false">Easy</button>
+                <button class="chip" type="button" data-difficulty="sharp" aria-pressed="true">Sharp</button>
+                <button class="chip" type="button" data-difficulty="ruthless" aria-pressed="false">Ruthless</button>
+              </div>
+            </div>
+
+            <div class="side__block" id="swapBlock">
+              <div class="side__label">Your side</div>
+              <button class="swap" id="swapSides" type="button">
+                <span class="swap__badge" id="swapBadge" data-mark="X" aria-hidden="true">X</span>
+                <span class="swap__copy">
+                  <strong id="swapTitle">You are X</strong>
+                  <small id="swapMeta">House plays O</small>
+                </span>
+                <span class="swap__action">
+                  Swap
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5.5h10M10 2.5l3 3-3 3M13 10.5H3M6 7.5l-3 3 3 3"/></svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="side__block score-block">
+              <div class="side__label">
+                Scoreboard
+                <button class="link-button" type="button" id="resetScores" aria-label="Reset scores">Reset</button>
+              </div>
+              <div class="scores" aria-live="polite" aria-atomic="true">
+                <div class="score">
+                  <span class="score__label" id="scoreLabelX">You <em>X</em></span>
+                  <b id="scoreX">0</b>
+                </div>
+                <div class="score">
+                  <span class="score__label">Draws</span>
+                  <b id="scoreD">0</b>
+                </div>
+                <div class="score">
+                  <span class="score__label" id="scoreLabelO">House <em>O</em></span>
+                  <b id="scoreO">0</b>
+                </div>
+              </div>
+            </div>
+
+            <div class="side__block tempo-block">
+              <div class="side__label">
+                <span>Tempo <span class="tempo__scope">this round</span></span>
+                <span class="tempo__live" id="tempoLive" hidden><i aria-hidden="true"></i>Live</span>
+              </div>
+              <div class="tempo__grid">
+                <div class="tempo__team" id="tempoTeamX" data-team="X">
+                  <span class="tempo__name">Team <em>X</em></span>
+                  <b class="tempo__time" id="clockX">0:00.0</b>
+                  <span class="tempo__avg" id="avgX">No moves yet</span>
+                </div>
+                <div class="tempo__team" id="tempoTeamO" data-team="O">
+                  <span class="tempo__name">Team <em>O</em></span>
+                  <b class="tempo__time" id="clockO">0:00.0</b>
+                  <span class="tempo__avg" id="avgO">No moves yet</span>
+                </div>
+              </div>
+              <p class="tempo__result" id="tempoResult">X starts the clock.</p>
+              <p class="sr-only" id="tempoAnnounce" aria-live="polite"></p>
+            </div>
+
+            <div class="side__actions">
+              <button class="btn btn--primary btn--wide" type="button" data-new-round>
+                New round <span class="key" aria-hidden="true">N</span>
+              </button>
+              <p class="side__tip" id="sideTip">The center square is never a bad first idea.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 24C120 0 240 48 360 24S600 0 720 24S960 48 1080 24S1320 0 1440 24V48H0Z" fill="#1A1A8C"/></svg>
+      </div>
+    </section>
+
+    <section class="rules grain" id="rules">
+      <div class="container">
+        <div class="section-head section-head--light" data-reveal>
+          <div>
+            <p class="eyebrow eyebrow--light"><span class="eyebrow__index">02</span> House rules</p>
+            <h2 class="section-title section-title--light">Three rules.<br>Zero loopholes.</h2>
+          </div>
+          <p class="section-note section-note--light">No dice. No decks. No downloads. Just a board, two marks, and whatever nerve you brought.</p>
+        </div>
+
+        <ol class="rules-grid">
+          <li class="rule" data-reveal>
+            <div class="rule__top"><span class="rule__num">01</span><span class="rule__glyph" aria-hidden="true">X</span></div>
+            <h3>Claim a square.</h3>
+            <p>X goes first. Tap any empty square, then hand the turn across the table. Repeat until someone cracks.</p>
+          </li>
+          <li class="rule" data-reveal style="--reveal-delay: 90ms">
+            <div class="rule__top"><span class="rule__num">02</span><span class="rule__glyph" aria-hidden="true">O</span></div>
+            <h3>Build a line.</h3>
+            <p>Three in a row (across, down, or diagonal) takes the round. No take-backs. No excuses.</p>
+          </li>
+          <li class="rule" data-reveal style="--reveal-delay: 180ms">
+            <div class="rule__top"><span class="rule__num">03</span><span class="rule__glyph" aria-hidden="true">✦</span></div>
+            <h3>Go again.</h3>
+            <p>The board resets. The rivalry doesn’t. Loser buys the next round, or just hits new round and settles it.</p>
+          </li>
+        </ol>
+
+        <figure class="rules-quote" data-reveal>
+          <blockquote>“Nine squares. Zero excuses.”</blockquote>
+          <figcaption>From the back of the box</figcaption>
+        </figure>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <div class="ticker__group">
+            <span>X</span><i>Three in a row</i><span>O</span><i>Nothing else</i><span>X</span><i>Play the house</i><span>O</span><i>Two players</i>
+          </div>
+          <div class="ticker__group">
+            <span>X</span><i>Three in a row</i><span>O</span><i>Nothing else</i><span>X</span><i>Play the house</i><span>O</span><i>Two players</i>
+          </div>
+        </div>
+      </div>
+
+      <div class="wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 24C120 0 240 48 360 24S600 0 720 24S960 48 1080 24S1320 0 1440 24V48H0Z" fill="#3B3BFF"/></svg>
+      </div>
+    </section>
+
+    <footer class="footer grain" id="about">
+      <div class="container">
+        <div class="footer-top" data-reveal>
+          <div>
+            <p class="eyebrow eyebrow--light">Same board. New story.</p>
+            <h2 class="footer-title">TIC TAC<br>TOE<span>.</span></h2>
+          </div>
+          <div class="footer-cta">
+            <p>Beat the house. Or lose to a friend. Either way, there’s always another round.</p>
+            <button class="btn btn--white" type="button" data-new-round>
+              Play again
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="footer-grid" data-reveal>
+          <div class="footer-brand">
+            <span class="logo__grid logo__grid--cream" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </span>
+            <p>A small game with a big personality. Built as a design study in the visual language of <a href="https://opendesignmd.com/designs/arc-net/" target="_blank" rel="noreferrer">arc.net</a>.</p>
+          </div>
+          <div class="footer-col">
+            <h3>Play</h3>
+            <a href="#boardTop">The board</a>
+            <a href="#rules">House rules</a>
+            <button type="button" data-new-round>New round</button>
+          </div>
+          <div class="footer-col">
+            <h3>Modes</h3>
+            <button type="button" data-set-mode="cpu">Play the house</button>
+            <button type="button" data-set-mode="pvp">Two players</button>
+            <a href="#boardTop">Scoreboard</a>
+          </div>
+          <div class="footer-col">
+            <h3>Colophon</h3>
+            <a href="DESIGN.md">DESIGN.md (arc.net)</a>
+            <a href="https://opendesignmd.com/" target="_blank" rel="noreferrer">OpenDesignMD ↗</a>
+            <a href="https://fonts.google.com/specimen/Gabarito" target="_blank" rel="noreferrer">Gabarito, Inter &amp; JetBrains Mono ↗</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom" data-reveal>
+          <span>© 2026 Tic Tac Toe · Made for the love of the game</span>
+          <span>Unofficial design study · Not affiliated with Arc or The Browser Company</span>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
