@@ -27,6 +27,203 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <meta name="author" content="Sudarshan Anand">
+  <meta name="publisher" content="SudarshanAnand">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "#organization",
+        "name": "SudarshanAnand",
+        "url": "https://sudarshan.ai.studio",
+        "sameAs": [
+          "https://github.com/SudarshanAnand",
+          "https://sudarshan.ai.studio"
+        ],
+        "logo": "https://sudarshananand.github.io/TicTacToe/favicon.svg"
+      },
+      {
+        "@type": "Person",
+        "@id": "#person",
+        "name": "Sudarshan Anand",
+        "url": "https://sudarshan.ai.studio",
+        "sameAs": [
+          "https://github.com/SudarshanAnand"
+        ],
+        "jobTitle": "Developer & Designer",
+        "worksFor": {
+          "@id": "#organization"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "#website",
+        "name": "Tic Tac Toe",
+        "url": "https://sudarshananand.github.io/TicTacToe/",
+        "description": "Play tic-tac-toe online — a fully playable, no-download design study. Challenge a friend or take on a house AI with three skill levels, including a Ruthless minimax that never loses.",
+        "inLanguage": "en-US",
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-14",
+        "publisher": {
+          "@id": "#organization"
+        },
+        "author": {
+          "@id": "#person"
+        },
+        "isFamilyFriendly": true
+      },
+      {
+        "@type": "Game",
+        "@id": "#game",
+        "name": "Tic Tac Toe",
+        "url": "https://sudarshananand.github.io/TicTacToe/",
+        "description": "A fully playable tic-tac-toe design study built with the arc.net visual language via OpenDesignMD. Play two-player locally or challenge a house AI at Easy, Sharp, or Ruthless difficulty.",
+        "applicationCategory": "BoardGame",
+        "applicationSubCategory": "StrategyGame",
+        "platform": ["Web Browser"],
+        "isFamilyFriendly": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://sudarshananand.github.io/TicTacToe/"
+        },
+        "author": {
+          "@id": "#person"
+        },
+        "publisher": {
+          "@id": "#organization"
+        },
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-14",
+        "inLanguage": "en-US",
+        "keywords": ["tic tac toe", "tic-tac-toe", "board game", "minimax ai", "browser game", "design study"],
+        "sameAs": [
+          "https://github.com/SudarshanAnand/TicTacToe"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I play tic-tac-toe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "X goes first. Tap any empty square to place your mark, then hand the turn across. Get three in a row across, down, or diagonal to win the round."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I play against a computer AI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Choose vs House mode and play as X or O against a house AI with three skill levels: Easy (random moves), Sharp (win/block heuristics plus minimax), and Ruthless (full minimax; it does not lose)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the house AI skill levels?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Easy picks random moves. Sharp uses win/block heuristics plus minimax. Ruthless uses full minimax and does not lose."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I swap sides during a game?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can take X or O at any time. If you take O, the house opens automatically, and your scores follow you across the swap."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Tic Tac Toe free to play?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It is a free browser game with no downloads and no sign-ups required. Scores are saved in your browser's localStorage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it support keyboard controls?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Arrow keys move around the board, Enter or Space places a mark, and N starts a new round."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "@id": "#howto",
+        "name": "How to Play Tic Tac Toe",
+        "description": "Learn how to play tic-tac-toe against a friend or the house AI.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "@id": "#step1",
+            "name": "Choose your mode",
+            "text": "Select vs House to play the AI, or Two players to play a friend on the same device."
+          },
+          {
+            "@type": "HowToStep",
+            "@id": "#step2",
+            "name": "Choose your side",
+            "text": "Play as X or O. X goes first. You can swap sides at any time."
+          },
+          {
+            "@type": "HowToStep",
+            "@id": "#step3",
+            "name": "Claim a square",
+            "text": "Tap any empty square to place your mark. Use arrow keys to navigate and Enter or Space to play."
+          },
+          {
+            "@type": "HowToStep",
+            "@id": "#step4",
+            "name": "Build a line",
+            "text": "Get three of your marks in a row across, down, or diagonal to win the round."
+          },
+          {
+            "@type": "HowToStep",
+            "@id": "#step5",
+            "name": "Go again",
+            "text": "Press N or click New round to reset the board and play again."
+          }
+        ],
+        "author": {
+          "@id": "#person"
+        },
+        "publisher": {
+          "@id": "#organization"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://sudarshananand.github.io/TicTacToe/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tic Tac Toe",
+            "item": "https://sudarshananand.github.io/TicTacToe/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#board">Skip to the board</a>
