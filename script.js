@@ -1076,6 +1076,18 @@
     });
   }
 
+  /* ---------- Offline support ---------- */
+
+  // Register after first paint so it never competes with the game loading.
+  // Once in place, the board opens offline on later visits.
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {
+        // Offline play is a nice-to-have. The game works fine without it.
+      });
+    });
+  }
+
   /* ---------- Boot ---------- */
 
   updateModeUi();

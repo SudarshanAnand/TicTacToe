@@ -1512,6 +1512,46 @@ kbd {
 .footer-col a:hover,
 .footer-col button:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
 
+.faq {
+  padding-block: 8px clamp(36px, 5vw, 54px);
+  border-top: 1px solid rgba(255, 254, 240, .25);
+}
+.faq__title {
+  margin-top: 14px;
+  color: var(--white);
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: var(--tracking-section);
+}
+.faq__list {
+  display: grid;
+  gap: 0 clamp(28px, 4vw, 56px);
+  margin-top: 26px;
+}
+.faq__list details {
+  padding-block: 16px;
+  border-top: 1px solid rgba(255, 254, 240, .25);
+}
+.faq__list summary {
+  color: var(--cream);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.faq__list details p {
+  max-width: 62ch;
+  margin-top: 10px;
+  color: rgba(255, 254, 240, .82);
+  font-size: 13.5px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+@media (min-width: 900px) {
+  .faq__list { grid-template-columns: 1fr 1fr; }
+}
+
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;

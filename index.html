@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,15 +13,24 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sudarshananand.github.io/TicTacToe/">
   <meta property="og:site_name" content="Tic Tac Toe">
-  <meta property="og:image" content="https://sudarshananand.github.io/TicTacToe/favicon.svg">
-  <meta property="og:image:type" content="image/svg+xml">
+  <meta property="og:image" content="https://sudarshananand.github.io/TicTacToe/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tic Tac Toe title card on an electric blue background, with a small cream grid of squares in the corner.">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tic Tac Toe: Three in a row. Nothing else.">
   <meta name="twitter:description" content="Play tic-tac-toe online — challenge a friend or take on a house AI. No downloads, no sign-ups.">
-  <meta name="twitter:image" content="https://sudarshananand.github.io/TicTacToe/favicon.svg">
+  <meta name="twitter:image" content="https://sudarshananand.github.io/TicTacToe/og-image.png">
+  <meta name="twitter:image:alt" content="Tic Tac Toe title card on an electric blue background, with a small cream grid of squares in the corner.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="canonical" href="https://sudarshananand.github.io/TicTacToe/">
+  <link rel="alternate" hreflang="en" href="https://sudarshananand.github.io/TicTacToe/">
+  <link rel="alternate" hreflang="x-default" href="https://sudarshananand.github.io/TicTacToe/">
+  <link rel="manifest" href="manifest.json">
   <script>document.documentElement.classList.add("js");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +51,16 @@
           "https://github.com/SudarshanAnand",
           "https://sudarshan.ai.studio"
         ],
-        "logo": "https://sudarshananand.github.io/TicTacToe/favicon.svg"
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "#logoImage",
+          "name": "SudarshanAnand logo",
+          "description": "Tic-tac-toe board mark used as the site favicon and brand mark.",
+          "url": "https://sudarshananand.github.io/TicTacToe/favicon.svg",
+          "width": 64,
+          "height": 64,
+          "encodingFormat": "image/svg+xml"
+        }
       },
       {
         "@type": "Person",
@@ -58,6 +76,41 @@
         }
       },
       {
+        "@type": "ImageObject",
+        "@id": "#favicon",
+        "name": "Tic Tac Toe favicon",
+        "description": "A 64×64 SVG showing a tic-tac-toe grid in electric blue with cream squares.",
+        "url": "https://sudarshananand.github.io/TicTacToe/favicon.svg",
+        "width": 64,
+        "height": 64,
+        "encodingFormat": "image/svg+xml",
+        "caption": "Tic Tac Toe app icon",
+        "author": {
+          "@id": "#person"
+        },
+        "publisher": {
+          "@id": "#organization"
+        }
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "#ogImage",
+        "name": "Tic Tac Toe social preview",
+        "description": "The title card shown when the game is shared. It reads “Tic Tac Toe. Three in a row. Nothing else.” on electric blue, with the small cream grid from the app icon in the corner.",
+        "url": "https://sudarshananand.github.io/TicTacToe/og-image.png",
+        "width": 1200,
+        "height": 630,
+        "encodingFormat": "image/png",
+        "caption": "Tic Tac Toe title card — three in a row, nothing else.",
+        "representativeOfPage": true,
+        "author": {
+          "@id": "#person"
+        },
+        "publisher": {
+          "@id": "#organization"
+        }
+      },
+      {
         "@type": "WebSite",
         "@id": "#website",
         "name": "Tic Tac Toe",
@@ -66,6 +119,14 @@
         "inLanguage": "en-US",
         "datePublished": "2026-12-14",
         "dateModified": "2026-12-14",
+        "image": [
+          {
+            "@id": "#ogImage"
+          },
+          {
+            "@id": "#favicon"
+          }
+        ],
         "publisher": {
           "@id": "#organization"
         },
@@ -84,6 +145,31 @@
         "applicationSubCategory": "StrategyGame",
         "platform": ["Web Browser"],
         "isFamilyFriendly": true,
+        "mainEntityOfPage": {
+          "@id": "#website"
+        },
+        "image": [
+          {
+            "@id": "#ogImage"
+          },
+          {
+            "@id": "#favicon"
+          }
+        ],
+        "numberOfPlayers": {
+          "@type": "QuantitativeValue",
+          "minValue": 1,
+          "maxValue": 2
+        },
+        "accessibilityFeature": ["fullKeyboardControl"],
+        "accessibilityHazard": ["noFlashingHazard", "noSoundHazard"],
+        "accessMode": ["visual", "textual"],
+        "accessModeSufficient": ["visual", "textual"],
+        "mentions": {
+          "@type": "Organization",
+          "name": "OpenDesignMD",
+          "url": "https://opendesignmd.com/"
+        },
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -108,6 +194,9 @@
       {
         "@type": "FAQPage",
         "@id": "#faq",
+        "isPartOf": {
+          "@id": "#website"
+        },
         "mainEntity": [
           {
             "@type": "Question",
@@ -162,6 +251,9 @@
       {
         "@type": "HowTo",
         "@id": "#howto",
+        "isPartOf": {
+          "@id": "#website"
+        },
         "name": "How to Play Tic Tac Toe",
         "description": "Learn how to play tic-tac-toe against a friend or the house AI.",
         "step": [
@@ -544,6 +636,37 @@
             <a href="https://fonts.google.com/specimen/Gabarito" target="_blank" rel="noreferrer">Gabarito, Inter &amp; JetBrains Mono ↗</a>
           </div>
         </div>
+
+        <section class="faq" id="faq" aria-labelledby="faq-title" data-reveal>
+          <p class="eyebrow eyebrow--light">Before you play</p>
+          <h2 class="faq__title" id="faq-title">Questions, answered.</h2>
+          <div class="faq__list">
+            <details>
+              <summary>How do I play tic-tac-toe?</summary>
+              <p>X goes first. Tap any empty square to place your mark, then hand the turn across. Get three in a row across, down, or diagonal to win the round.</p>
+            </details>
+            <details>
+              <summary>Can I play against a computer AI?</summary>
+              <p>Yes. Choose vs House mode and play as X or O against a house AI with three skill levels: Easy (random moves), Sharp (win/block heuristics plus minimax), and Ruthless (full minimax; it does not lose).</p>
+            </details>
+            <details>
+              <summary>What are the house AI skill levels?</summary>
+              <p>Easy picks random moves. Sharp uses win/block heuristics plus minimax. Ruthless uses full minimax and does not lose.</p>
+            </details>
+            <details>
+              <summary>Can I swap sides during a game?</summary>
+              <p>Yes. You can take X or O at any time. If you take O, the house opens automatically, and your scores follow you across the swap.</p>
+            </details>
+            <details>
+              <summary>Is Tic Tac Toe free to play?</summary>
+              <p>Yes. It is a free browser game with no downloads and no sign-ups required. Scores are saved in your browser’s localStorage.</p>
+            </details>
+            <details>
+              <summary>Does it support keyboard controls?</summary>
+              <p>Yes. Arrow keys move around the board, Enter or Space places a mark, and N starts a new round.</p>
+            </details>
+          </div>
+        </section>
 
         <div class="footer-bottom" data-reveal>
           <span>© 2026 Tic Tac Toe · Made for the love of the game</span>

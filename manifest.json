@@ -1,0 +1,35 @@
+{
+  "name": "Tic Tac Toe: Three in a row. Nothing else.",
+  "short_name": "Tic Tac Toe",
+  "id": "./",
+  "description": "A fully playable tic-tac-toe design study. Play a friend or take on a house AI with three skill levels. No downloads, no sign-ups.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFEF0",
+  "theme_color": "#3B3BFF",
+  "lang": "en-US",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["games", "board", "puzzle"]
+}

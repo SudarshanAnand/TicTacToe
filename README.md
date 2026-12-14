@@ -39,6 +39,7 @@ Then visit `http://localhost:4173`.
 - **Reduced motion respected:** every animation collapses gracefully under `prefers-reduced-motion`.
 - **Responsive layout:** board-first on desktop, stacked controls on mobile.
 - **Accessible by design:** visible focus states, live turn announcements, labeled cells, a skip link, and semantic buttons rather than clickable divs.
+- **Works offline:** after your first visit, the game shell is cached locally, so the board still opens with no connection. If your browser offers install, you can keep it on your home screen like an app — though honestly, it plays just as well in a tab.
 
 ## Project structure
 
@@ -48,6 +49,14 @@ tic-tac-toe/
 ├── styles.css      complete design system and responsive layout
 ├── script.js       game state, AI, scoring, animation, keyboard controls
 ├── favicon.svg     miniature board mark
+├── og-image.png    title card shown when the game is shared
+├── icon-192.png    app icon, 192 px
+├── icon-512.png    app icon, 512 px
+├── apple-touch-icon.png  home-screen icon for iOS, 180 px
+├── manifest.json   install metadata for browsers that offer it
+├── sw.js           caches the game shell for offline visits
+├── robots.txt      tells crawlers the whole page is fair game
+├── sitemap.xml     lists the page (and its images) for search engines
 ├── DESIGN.md       original arc.net design spec (MIT)
 └── README.md
 ```
