@@ -236,7 +236,7 @@
     ui.swapBadge.dataset.mark = human;
     ui.swapTitle.textContent = `You are ${human}`;
     ui.swapMeta.textContent = `House plays ${house}`;
-    ui.swapButton.setAttribute("aria-label", `You are ${human}. Swap sides to play ${house}.`);
+    ui.swapButton.setAttribute("aria-label", `You are ${human}. House plays ${house}. Swap sides to play ${house}.`);
 
     ui.sideTip.textContent = state.mode === "cpu"
       ? DIFFICULTY_TIPS[state.difficulty]

@@ -111,6 +111,23 @@
         }
       },
       {
+        "@type": "ImageObject",
+        "@id": "#screenshot",
+        "name": "Tic Tac Toe gameplay screenshot",
+        "description": "A real game in progress: X has taken the center square, the house has answered with O in the bottom-left corner, and the tempo clocks are running for both sides.",
+        "url": "https://sudarshananand.github.io/TicTacToe/screenshot.jpg",
+        "width": 1296,
+        "height": 867,
+        "encodingFormat": "image/jpeg",
+        "caption": "Tic Tac Toe mid-game — X in the center, house O answered.",
+        "author": {
+          "@id": "#person"
+        },
+        "publisher": {
+          "@id": "#organization"
+        }
+      },
+      {
         "@type": "WebSite",
         "@id": "#website",
         "name": "Tic Tac Toe",
@@ -118,7 +135,7 @@
         "description": "Play tic-tac-toe online — a fully playable, no-download design study. Challenge a friend or take on a house AI with three skill levels, including a Ruthless minimax that never loses.",
         "inLanguage": "en-US",
         "datePublished": "2026-12-14",
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-15",
         "image": [
           {
             "@id": "#ogImage"
@@ -136,6 +153,35 @@
         "isFamilyFriendly": true
       },
       {
+        "@type": "WebPage",
+        "@id": "#webpage",
+        "url": "https://sudarshananand.github.io/TicTacToe/",
+        "name": "Tic Tac Toe: Three in a row. Nothing else.",
+        "description": "Play tic-tac-toe online — a fully playable, no-download design study. Challenge a friend or take on a house AI with three skill levels, including a Ruthless minimax that never loses.",
+        "inLanguage": "en-US",
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-15",
+        "isPartOf": {
+          "@id": "#website"
+        },
+        "primaryImageOfPage": {
+          "@id": "#ogImage"
+        },
+        "mainEntity": {
+          "@id": "#game"
+        },
+        "publisher": {
+          "@id": "#organization"
+        },
+        "author": {
+          "@id": "#person"
+        },
+        "isFamilyFriendly": true,
+        "about": {
+          "@id": "#game"
+        }
+      },
+      {
         "@type": "Game",
         "@id": "#game",
         "name": "Tic Tac Toe",
@@ -144,9 +190,15 @@
         "applicationCategory": "BoardGame",
         "applicationSubCategory": "StrategyGame",
         "platform": ["Web Browser"],
+        "playMode": ["SinglePlayer", "MultiPlayer"],
         "isFamilyFriendly": true,
+        "isAccessibleForFree": true,
+        "contentLocation": {
+          "@type": "WebPage",
+          "@id": "#webpage"
+        },
         "mainEntityOfPage": {
-          "@id": "#website"
+          "@id": "#webpage"
         },
         "image": [
           {
@@ -156,6 +208,10 @@
             "@id": "#favicon"
           }
         ],
+        "screenshot": {
+          "@id": "#screenshot"
+        },
+        "thumbnailUrl": "https://sudarshananand.github.io/TicTacToe/og-image.png",
         "numberOfPlayers": {
           "@type": "QuantitativeValue",
           "minValue": 1,
@@ -184,7 +240,7 @@
           "@id": "#organization"
         },
         "datePublished": "2026-12-14",
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-15",
         "inLanguage": "en-US",
         "keywords": ["tic tac toe", "tic-tac-toe", "board game", "minimax ai", "browser game", "design study"],
         "sameAs": [
@@ -235,7 +291,7 @@
             "name": "Is Tic Tac Toe free to play?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. It is a free browser game with no downloads and no sign-ups required. Scores are saved in your browser's localStorage."
+              "text": "Yes. It is a free browser game with no downloads and no sign-ups required. Scores are saved in your browser’s localStorage."
             }
           },
           {
@@ -373,7 +429,7 @@
         <span class="hero__line">Three in a <span class="underline">row<span class="underline__stroke" aria-hidden="true"><svg viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M6 20C66 8 116 24 176 13S256 20 294 9"/></svg></span>.</span></span>
         <span class="hero__line hero__line--accent">Nothing else.</span>
       </h1>
-      <p class="hero__sub">Tic-tac-toe, rebuilt for the joy of it. Play a friend across the table, or take on a house AI that never gets bored.</p>
+      <p class="hero__sub">Tic-tac-toe, rebuilt for the joy of it. Play a friend across the table, or take on a house AI that never gets bored. X goes first — get three in a row to take the round. It’s free to play, with three house skill levels: Easy, Sharp, and Ruthless.</p>
       <div class="hero__actions">
         <a class="btn btn--white" href="#boardTop" data-scroll-board>
           Start a match

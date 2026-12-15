@@ -50,6 +50,7 @@ tic-tac-toe/
 ├── script.js       game state, AI, scoring, animation, keyboard controls
 ├── favicon.svg     miniature board mark
 ├── og-image.png    title card shown when the game is shared
+├── screenshot.jpg  a real game in progress (X center, house O answered)
 ├── icon-192.png    app icon, 192 px
 ├── icon-512.png    app icon, 512 px
 ├── apple-touch-icon.png  home-screen icon for iOS, 180 px
